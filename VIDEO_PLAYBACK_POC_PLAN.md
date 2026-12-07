@@ -15,6 +15,7 @@ The POC must demonstrate:
 - Two separate screens, one per library, accessible from the home/start screen.
 - Hardcoded sample stream URLs for quick validation.
 - Local playback path can be entered/pasted manually for Android test runs.
+- The Android local path defaults to `Documents/pip_loop.mp4` inside the app's external files directory. Copy the file there on each test device; it is not bundled with the app and is removed when the app is uninstalled.
 
 ## Test media (streaming)
 - `https://rijksaccapps.blob.core.windows.net/apps/familygame/v1/media/pip/en_1_intro.mp4`
@@ -94,11 +95,11 @@ The POC must demonstrate:
 ## Comparison checklist (used during implementation)
 | Criterion | Nucleus | mediaMP |
 |---|---|---|
-| Android playback (modern) | ☐ | ☐ |
-| Android 9 suitability (initial signal) | ☐ | ☐ |
-| iOS playback | ☐ | ☐ |
-| Streaming integration | ☐ | ☐ |
-| Local file integration | ☐ | ☐ |
+| Android playback (phone) | ☑ | ☑ |
+| Android 9 museum device (initial functional check) | ☑ | ☑ |
+| iOS simulator streaming | ☑ | ☑ |
+| Streaming integration (Android and iOS simulator) | ☑ | ☑ |
+| Local file integration (Android) | ☑ | ☑ |
 | Pause on background | ☐ | ☐ |
 | Pause/Resume/Restart controls | ☐ | ☐ |
 | Hide/show seek bar | ☐ | ☐ |

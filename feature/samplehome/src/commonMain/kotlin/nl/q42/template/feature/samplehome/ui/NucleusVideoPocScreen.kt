@@ -50,9 +50,10 @@ fun NucleusVideoPocScreen(
     onBackClicked: () -> Unit,
 ) {
     val player = rememberVideoPlayerState()
+    val defaultLocalPath = defaultLocalVideoPath()
     var sourceMode by rememberSaveable { mutableStateOf(VideoPocSourceMode.Streaming) }
     var selectedStreamIndex by rememberSaveable { mutableIntStateOf(0) }
-    var localPathInput by rememberSaveable { mutableStateOf("") }
+    var localPathInput by rememberSaveable { mutableStateOf(defaultLocalPath) }
     var showSeekBar by rememberSaveable { mutableStateOf(true) }
     var autoPlaylist by rememberSaveable { mutableStateOf(false) }
     var playlistIndex by rememberSaveable { mutableIntStateOf(0) }

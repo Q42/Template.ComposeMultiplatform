@@ -1,5 +1,10 @@
 package nl.q42.template.feature.samplehome.ui
 
+import androidx.compose.runtime.Composable
+
+@Composable
+internal expect fun defaultLocalVideoPath(): String
+
 internal object VideoPocDemoSources {
     val streamUrls = listOf(
         "https://rijksaccapps.blob.core.windows.net/apps/familygame/v1/media/pip/en_1_intro.mp4",

@@ -58,6 +58,7 @@ fun MediaMpVideoPocScreen(
 ) {
     val player = rememberMediampPlayer()
     val scope = rememberCoroutineScope()
+    val defaultLocalPath = defaultLocalVideoPath()
 
     val playerState by player.state.collectAsStateWithLifecycle()
     val currentPositionMillis by player.currentPositionMillis.collectAsStateWithLifecycle()
@@ -65,7 +66,7 @@ fun MediaMpVideoPocScreen(
 
     var sourceMode by rememberSaveable { mutableStateOf(VideoPocSourceMode.Streaming) }
     var selectedStreamIndex by rememberSaveable { mutableIntStateOf(0) }
-    var localPathInput by rememberSaveable { mutableStateOf("") }
+    var localPathInput by rememberSaveable { mutableStateOf(defaultLocalPath) }
     var showSeekBar by rememberSaveable { mutableStateOf(true) }
     var autoPlaylist by rememberSaveable { mutableStateOf(false) }
     var playlistIndex by rememberSaveable { mutableIntStateOf(0) }
