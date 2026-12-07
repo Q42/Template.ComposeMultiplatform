@@ -5,6 +5,8 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
 import nl.q42.template.core.navigation.Destination
 import nl.q42.template.core.navigation.viewmodel.Navigator
+import nl.q42.template.feature.samplehome.ui.MediaMpVideoPocScreen
+import nl.q42.template.feature.samplehome.ui.NucleusVideoPocScreen
 import nl.q42.template.feature.samplehome.ui.SampleHomeScreen
 import nl.q42.template.feature.samplehome.ui.SampleInteropScreen
 import org.koin.compose.viewmodel.koinViewModel
@@ -43,6 +45,20 @@ internal fun navEntryForKey(key: NavKey, navigator: Navigator): NavEntry<NavKey>
                                 parametersOf(navigator)
                             }
                         )
+                    )
+                }
+            }
+            Destination.NucleusVideoPoc -> {
+                NavEntry(key) {
+                    NucleusVideoPocScreen(
+                        onBackClicked = navigator::navigateBack,
+                    )
+                }
+            }
+            Destination.MediaMpVideoPoc -> {
+                NavEntry(key) {
+                    MediaMpVideoPocScreen(
+                        onBackClicked = navigator::navigateBack,
                     )
                 }
             }

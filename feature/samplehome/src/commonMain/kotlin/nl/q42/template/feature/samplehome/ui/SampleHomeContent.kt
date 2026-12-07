@@ -35,6 +35,8 @@ import nl.q42.template.core.ui.resources.error_generic
 import nl.q42.template.core.ui.resources.sample_action_disabled_button
 import nl.q42.template.core.ui.resources.sample_action_log_to_firebase
 import nl.q42.template.core.ui.resources.sample_action_open_interop_examples
+import nl.q42.template.core.ui.resources.sample_action_open_mediamp_video_poc
+import nl.q42.template.core.ui.resources.sample_action_open_nucleus_video_poc
 import nl.q42.template.core.ui.resources.sample_action_open_onboarding
 import nl.q42.template.core.ui.resources.sample_action_refresh
 import nl.q42.template.core.ui.resources.sample_action_show_bottom_sheet
@@ -56,6 +58,8 @@ internal fun SampleHomeContent(
     onLoadClicked: () -> Unit,
     onOpenOnboardingClicked: () -> Unit,
     onOpenSampleInteropClicked: () -> Unit,
+    onOpenNucleusVideoPocClicked: () -> Unit,
+    onOpenMediaMpVideoPocClicked: () -> Unit,
     onShowDummySnackBarClicked: () -> Unit,
     onShowDialogClicked: () -> Unit,
     onLogToFirebaseClicked: () -> Unit = {},
@@ -89,6 +93,10 @@ internal fun SampleHomeContent(
                 AppButton(stringResource(Res.string.sample_action_open_onboarding), onClick = onOpenOnboardingClicked)
 
                 AppButton(stringResource(Res.string.sample_action_open_interop_examples), onClick = onOpenSampleInteropClicked)
+
+                AppButton(stringResource(Res.string.sample_action_open_nucleus_video_poc), onClick = onOpenNucleusVideoPocClicked)
+
+                AppButton(stringResource(Res.string.sample_action_open_mediamp_video_poc), onClick = onOpenMediaMpVideoPocClicked)
 
                 AppButton(stringResource(Res.string.sample_action_disabled_button), enabled = false) {}
 
@@ -152,6 +160,8 @@ private fun HomeContentErrorPreview() {
             onLoadClicked = {},
             onOpenOnboardingClicked = {},
             onOpenSampleInteropClicked = {},
+            onOpenNucleusVideoPocClicked = {},
+            onOpenMediaMpVideoPocClicked = {},
             onShowDummySnackBarClicked = {},
             onShowDialogClicked = {},
         )
@@ -168,6 +178,8 @@ private fun HomeContentLoadingPreview() {
             onLoadClicked = {},
             onOpenOnboardingClicked = {},
             onOpenSampleInteropClicked = {},
+            onOpenNucleusVideoPocClicked = {},
+            onOpenMediaMpVideoPocClicked = {},
             onShowDummySnackBarClicked = {},
             onShowDialogClicked = {},
         )
@@ -186,6 +198,8 @@ private fun HomeContentEmptyPreview() {
             onLoadClicked = {},
             onOpenOnboardingClicked = {},
             onOpenSampleInteropClicked = {},
+            onOpenNucleusVideoPocClicked = {},
+            onOpenMediaMpVideoPocClicked = {},
             onShowDummySnackBarClicked = {},
             onShowDialogClicked = {},
         )

@@ -52,6 +52,8 @@ fun NavigationRoot() {
                     subclass(Destination.Home::class, Destination.Home::class.serializer())
                     subclass(Destination.SampleInterop::class, Destination.SampleInterop::class.serializer())
                     subclass(Destination.Onboarding::class, Destination.Onboarding::class.serializer())
+                    subclass(Destination.NucleusVideoPoc::class, Destination.NucleusVideoPoc::class.serializer())
+                    subclass(Destination.MediaMpVideoPoc::class, Destination.MediaMpVideoPoc::class.serializer())
                 }
             }
         },

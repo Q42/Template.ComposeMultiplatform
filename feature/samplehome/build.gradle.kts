@@ -49,6 +49,8 @@ kotlin {
                 implementation(project(":domain:main"))
                 implementation(project(":data:main"))
                 implementation(project(":externalConfig"))
+                implementation(libs.nucleus.media.player)
+                implementation(libs.mediamp.all)
                 // Add KMP dependencies here
             }
         }

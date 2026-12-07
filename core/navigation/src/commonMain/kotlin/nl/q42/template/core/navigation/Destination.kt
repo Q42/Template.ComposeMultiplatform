@@ -14,4 +14,10 @@ sealed interface Destination : NavKey {
 
     @Serializable
     data object Onboarding : Destination, NavKey
+
+    @Serializable
+    data object NucleusVideoPoc : Destination, NavKey
+
+    @Serializable
+    data object MediaMpVideoPoc : Destination, NavKey
 }

@@ -10,7 +10,11 @@ plugins {
 
 android {
     namespace = "nl.q42.template.androidapp"
-    compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "nl.q42.template.androidapp"
@@ -71,8 +75,9 @@ dependencies {
     // Testing
     androidTestImplementation(libs.androidx.uitest.junit4)
     debugImplementation(libs.androidx.uitest.testManifest)
+
+    constraints {
+        implementation("androidx.concurrent:concurrent-futures:1.2.0")
+        implementation("com.google.errorprone:error_prone_annotations:2.30.0")
+    }
 }
-
-
-
-

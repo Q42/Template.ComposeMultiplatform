@@ -26,6 +26,8 @@ fun SampleHomeScreen(viewModel: SampleHomeViewModel) {
                 onLoadClicked = viewModel::onLoadClicked,
                 onOpenOnboardingClicked = viewModel::onOpenOnboardingClicked,
                 onOpenSampleInteropClicked = viewModel::onOpenSampleInteropScreenClicked,
+                onOpenNucleusVideoPocClicked = viewModel::onOpenNucleusVideoPocClicked,
+                onOpenMediaMpVideoPocClicked = viewModel::onOpenMediaMpVideoPocClicked,
                 onShowDummySnackBarClicked = viewModel::onShowDummySnackBarClicked,
                 onShowDialogClicked = viewModel::onShowDialogClicked,
                 onLogToFirebaseClicked = viewModel::onLogToFirebaseClicked,

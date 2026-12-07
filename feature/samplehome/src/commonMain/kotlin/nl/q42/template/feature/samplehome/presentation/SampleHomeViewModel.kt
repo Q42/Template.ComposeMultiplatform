@@ -72,6 +72,14 @@ class SampleHomeViewModel(
         navigateTo(Destination.Onboarding)
     }
 
+    fun onOpenNucleusVideoPocClicked() {
+        navigateTo(Destination.NucleusVideoPoc)
+    }
+
+    fun onOpenMediaMpVideoPocClicked() {
+        navigateTo(Destination.MediaMpVideoPoc)
+    }
+
     fun onShowDummySnackBarClicked() {
         snackbarManager.showSnackbar(
             message = ViewStateString.Res(Res.string.sample_snackbar_random_message, Random.nextInt(100)),
