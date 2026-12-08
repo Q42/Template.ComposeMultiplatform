@@ -33,7 +33,11 @@ import nl.q42.template.core.ui.resources.sample_video_poc_action_play
 import nl.q42.template.core.ui.resources.sample_video_poc_action_restart
 import nl.q42.template.core.ui.resources.sample_video_poc_current_source
 import nl.q42.template.core.ui.resources.sample_video_poc_local_path_label
+import nl.q42.template.core.ui.resources.sample_video_poc_media_type
+import nl.q42.template.core.ui.resources.sample_video_poc_media_type_audio
+import nl.q42.template.core.ui.resources.sample_video_poc_media_type_video
 import nl.q42.template.core.ui.resources.sample_video_poc_nucleus_title
+import nl.q42.template.core.ui.resources.sample_video_poc_stream_option_audio_1
 import nl.q42.template.core.ui.resources.sample_video_poc_source_local
 import nl.q42.template.core.ui.resources.sample_video_poc_source_mode
 import nl.q42.template.core.ui.resources.sample_video_poc_source_streaming
@@ -51,23 +55,25 @@ fun NucleusVideoPocScreen(
 ) {
     val player = rememberVideoPlayerState()
     val defaultLocalPath = defaultLocalVideoPath()
+    var mediaType by rememberSaveable { mutableStateOf(VideoPocMediaType.Video) }
     var sourceMode by rememberSaveable { mutableStateOf(VideoPocSourceMode.Streaming) }
     var selectedStreamIndex by rememberSaveable { mutableIntStateOf(0) }
     var localPathInput by rememberSaveable { mutableStateOf(defaultLocalPath) }
     var showSeekBar by rememberSaveable { mutableStateOf(true) }
     var autoPlaylist by rememberSaveable { mutableStateOf(false) }
     var playlistIndex by rememberSaveable { mutableIntStateOf(0) }
-    var currentSource by rememberSaveable { mutableStateOf(VideoPocDemoSources.streamUrls.first()) }
+    var currentSource by rememberSaveable { mutableStateOf(VideoPocDemoSources.streamVideoUrls.first()) }
 
     OnLifecycleStop {
         player.pause()
     }
 
-    LaunchedEffect(autoPlaylist) {
+    LaunchedEffect(autoPlaylist, mediaType) {
         player.onPlaybackEnded = if (autoPlaylist) {
             {
-                playlistIndex = (playlistIndex + 1) % VideoPocDemoSources.streamUrls.size
-                currentSource = VideoPocDemoSources.streamUrls[playlistIndex]
+                val streamUrls = mediaType.streamingUrls()
+                playlistIndex = (playlistIndex + 1) % streamUrls.size
+                currentSource = streamUrls[playlistIndex]
                 player.openUri(currentSource)
             }
         } else {
@@ -75,8 +81,18 @@ fun NucleusVideoPocScreen(
         }
     }
 
+    LaunchedEffect(mediaType) {
+        selectedStreamIndex = 0
+        playlistIndex = 0
+        currentSource = if (mediaType == VideoPocMediaType.Video) {
+            VideoPocDemoSources.streamVideoUrls.first()
+        } else {
+            VideoPocDemoSources.streamAudioUrls.first()
+        }
+    }
+
     fun selectedSourceUri(): String = when (sourceMode) {
-        VideoPocSourceMode.Streaming -> VideoPocDemoSources.streamUrls[selectedStreamIndex]
+        VideoPocSourceMode.Streaming -> mediaType.streamingUrls()[selectedStreamIndex]
         VideoPocSourceMode.LocalFile -> localPathInput.toPlayableVideoUri()
     }
 
@@ -88,9 +104,17 @@ fun NucleusVideoPocScreen(
             insetsPadding = insetsPadding,
             contentPadding = Dimens.screenContentPadding,
             content = {
+                BodyText(stringResource(Res.string.sample_video_poc_media_type))
+
+                MediaTypeSelector(
+                    mediaType = mediaType,
+                    onMediaTypeChanged = { mediaType = it },
+                )
+
                 BodyText(stringResource(Res.string.sample_video_poc_source_mode))
 
                 SourceModeSelector(
+                    mediaType = mediaType,
                     sourceMode = sourceMode,
                     onSourceModeChanged = { sourceMode = it },
                     selectedStreamIndex = selectedStreamIndex,
@@ -105,10 +129,11 @@ fun NucleusVideoPocScreen(
                         val sourceUri = selectedSourceUri()
                         if (sourceUri.isNotEmpty()) {
                             currentSource = sourceUri
-                            if (autoPlaylist && sourceMode == VideoPocSourceMode.Streaming && selectedStreamIndex in VideoPocDemoSources.streamUrls.indices) {
+                            val streamUrls = mediaType.streamingUrls()
+                            if (autoPlaylist && sourceMode == VideoPocSourceMode.Streaming && selectedStreamIndex in streamUrls.indices) {
                                 playlistIndex = selectedStreamIndex
                                 player.openUri(
-                                    VideoPocDemoSources.streamUrls[selectedStreamIndex],
+                                    streamUrls[selectedStreamIndex],
                                     initializeplayerState = InitialPlayerState.PLAY,
                                 )
                             } else {
@@ -190,6 +215,7 @@ fun NucleusVideoPocScreen(
 
 @Composable
 private fun SourceModeSelector(
+    mediaType: VideoPocMediaType,
     sourceMode: VideoPocSourceMode,
     onSourceModeChanged: (VideoPocSourceMode) -> Unit,
     selectedStreamIndex: Int,
@@ -217,17 +243,27 @@ private fun SourceModeSelector(
                 selected = selectedStreamIndex == 0,
                 onClick = { onSelectedStreamIndexChanged(0) },
             )
-            BodyText(stringResource(Res.string.sample_video_poc_stream_option_1))
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            RadioButton(
-                selected = selectedStreamIndex == 1,
-                onClick = { onSelectedStreamIndexChanged(1) },
+            BodyText(
+                stringResource(
+                    if (mediaType == VideoPocMediaType.Video) {
+                        Res.string.sample_video_poc_stream_option_1
+                    } else {
+                        Res.string.sample_video_poc_stream_option_audio_1
+                    },
+                ),
             )
-            BodyText(stringResource(Res.string.sample_video_poc_stream_option_2))
+        }
+        if (mediaType == VideoPocMediaType.Video) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RadioButton(
+                    selected = selectedStreamIndex == 1,
+                    onClick = { onSelectedStreamIndexChanged(1) },
+                )
+                BodyText(stringResource(Res.string.sample_video_poc_stream_option_2))
+            }
         }
     }
 
@@ -251,6 +287,38 @@ private fun SourceModeSelector(
             singleLine = true,
         )
     }
+}
+
+@Composable
+private fun MediaTypeSelector(
+    mediaType: VideoPocMediaType,
+    onMediaTypeChanged: (VideoPocMediaType) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(
+            selected = mediaType == VideoPocMediaType.Video,
+            onClick = { onMediaTypeChanged(VideoPocMediaType.Video) },
+        )
+        BodyText(stringResource(Res.string.sample_video_poc_media_type_video))
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(
+            selected = mediaType == VideoPocMediaType.Audio,
+            onClick = { onMediaTypeChanged(VideoPocMediaType.Audio) },
+        )
+        BodyText(stringResource(Res.string.sample_video_poc_media_type_audio))
+    }
+}
+
+private fun VideoPocMediaType.streamingUrls(): List<String> = when (this) {
+    VideoPocMediaType.Video -> VideoPocDemoSources.streamVideoUrls
+    VideoPocMediaType.Audio -> VideoPocDemoSources.streamAudioUrls
 }
 
 @Composable

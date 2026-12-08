@@ -48,11 +48,15 @@
 
     <string name="sample_video_poc_nucleus_title">Nucleus video playback POC</string>
     <string name="sample_video_poc_mediamp_title">mediaMP video playback POC</string>
+    <string name="sample_video_poc_media_type">Media type</string>
+    <string name="sample_video_poc_media_type_video">Video</string>
+    <string name="sample_video_poc_media_type_audio">Audio</string>
     <string name="sample_video_poc_source_mode">Source mode</string>
     <string name="sample_video_poc_source_streaming">Streaming</string>
     <string name="sample_video_poc_source_local">Local file path (Android museum device)</string>
     <string name="sample_video_poc_stream_option_1">Stream video 1</string>
     <string name="sample_video_poc_stream_option_2">Stream video 2</string>
+    <string name="sample_video_poc_stream_option_audio_1">Stream audio 1 (en_voorhal.mp3)</string>
     <string name="sample_video_poc_local_path_label">Local file path or file:// URI</string>
     <string name="sample_video_poc_action_load">Load selected source</string>
     <string name="sample_video_poc_action_play">Play</string>
