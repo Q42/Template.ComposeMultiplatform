@@ -3,7 +3,6 @@ package nl.q42.template.core.ui.compose.composables
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -54,6 +53,18 @@ fun ErrorContent(
 
 @Preview
 @Composable
+private fun ErrorContentPreview() {
+    PreviewAppTheme {
+        ErrorContent(
+            title = "Something went wrong",
+            subtitle = "Please check your connection and try again.",
+            onRetry = {},
+        )
+    }
+}
+
+@Preview
+@Composable
 private fun ErrorContentPreviewWithoutRetry() {
     PreviewAppTheme {
         ErrorContent(
@@ -65,11 +76,10 @@ private fun ErrorContentPreviewWithoutRetry() {
 
 @Preview
 @Composable
-private fun ErrorContentPreviewWithRetry() {
+private fun ErrorContentWithoutSubTitle() {
     PreviewAppTheme {
         ErrorContent(
             title = "Something went wrong",
-            subtitle = "Please check your connection and try again.",
             onRetry = {},
         )
     }
