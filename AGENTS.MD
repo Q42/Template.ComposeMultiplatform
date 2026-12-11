@@ -39,6 +39,7 @@ Architecture documentation: https://github.com/Q42/Template.Android
 - **Theme** - Colors and text styles always come from `AppTheme.colors` / `AppTheme.typography`. Never use `Color.White`, `Color.Red`, `Color(0xFF...)` etc. outside `core/ui/.../theme/` — not even in previews; if a color is missing, add it to `AppColorScheme`.
 - **Dimensions** - Every size (paddings, spacings, gaps, widths, heights, icon sizes) comes from `Dimens` (`core/ui/.../theme/Dimens.kt`), also in previews. No magic `16.dp` anywhere else. Use the spacing scale (`spacingSmall` … `spacingExtraLarge`) or a semantic value (`buttonSpacingVertical`, `buttonHeight`, `screenContentPadding`, …); if one is missing, add it to `Dimens`, based on the spacing scale where possible. Corner radii live in `AppShapes`, text sizes in `AppTypography`.
 - **Design-system components** - Use the `core/ui` composables (`AppButton`, `H1Text`, `BodyText`, `ColumnScreenContent`, `ScaffoldWithAppBar`, …) instead of raw Material 3 `Button`/`Text`.
+- **Error states in UI**: use `core/ui`'s `ErrorContent(title, subtitle, onRetry)` composable instead of ad-hoc `Text`/`BodyText` error blocks.
 - **No `println`** - Use Kermit `Logger`, and route UI events to the ViewModel instead of handling them inline.
 - `*Screen.kt` - Stateful, owns ViewModel, calls Content
 - `*Content.kt` - Stateless, previewable with `PreviewAppTheme`

@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import kotlinx.coroutines.launch
+import nl.q42.template.core.ui.compose.composables.ErrorContent
 import nl.q42.template.core.ui.compose.composables.text.BodyText
 import nl.q42.template.core.ui.compose.composables.text.H1Text
 import nl.q42.template.core.ui.compose.composables.widgets.AppButton
@@ -71,7 +72,11 @@ internal fun SampleHomeContent(
                 is SampleHomeViewState.Content -> BodyText(text = viewState.userEmailTitle.get())
 
                 is SampleHomeViewState.Loading -> AppLoadingIndicator()
-                is SampleHomeViewState.Error -> BodyText(stringResource(Res.string.error_generic), AppTheme.colors.error)
+
+                is SampleHomeViewState.Error -> ErrorContent(
+                    title = stringResource(Res.string.error_generic),
+                    onRetry = onLoadClicked,
+                )
             }
 
             Spacer(Modifier.height(Dimens.componentSpacingVertical))

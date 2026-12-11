@@ -145,8 +145,12 @@ package nl.q42.template.<package>.ui
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import nl.q42.template.core.ui.compose.composables.ErrorContent
+import nl.q42.template.core.ui.resources.Res
+import nl.q42.template.core.ui.resources.error_generic
 import nl.q42.template.core.ui.theme.PreviewAppTheme
 import nl.q42.template.<package>.presentation.XViewState
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
@@ -158,7 +162,11 @@ internal fun XContent(
     when (viewState) {
         is XViewState.Content -> { /* render content */ }
         is XViewState.Loading -> { /* render loading */ }
-        is XViewState.Error -> { /* render error */ }
+        is XViewState.Error -> ErrorContent(
+            title = stringResource(Res.string.error_generic),
+            // subtitle = ...
+            // onRetry = ...
+        )
     }
 }
 
@@ -178,6 +186,7 @@ private fun XContentPreview() {
 - **No ViewModel reference** — only `viewState` and event lambdas.
 - Always `internal`.
 - Always include a `@Preview` using `PreviewAppTheme`.
+- For `XViewState.Error`, always use `ErrorContent(...)` for consistent error UI.
 - **No hardcoded strings** — `stringResource(Res.string.x)` with `Res` from `nl.q42.template.core.ui.resources`; add new keys to the `core/ui` `strings.xml`. Hardcoded text is only allowed as preview dummy data.
 - **No hardcoded colors** — `AppTheme.colors.*` and `AppTheme.typography.*`, never `Color.White`/`Color(0xFF…)`.
 - **No magic dimensions** — use `Dimens.*`; add a named value to `Dimens` if needed.
