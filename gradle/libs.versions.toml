@@ -1,10 +1,10 @@
 [versions]
 
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 # Check if https://github.com/Q42/Template.ComposeMultiplatform/pull/217 is resolved when updating compose to higher version than 1.12.0
-compose = "1.12.2"
+compose = "1.13.0"
 agp = "9.5.3"
-composeMaterial3 = "1.12.0-alpha03"
+composeMaterial3 = "1.13.0"
 androidx-activityCompose = "1.11.0"
 kermit = "2.2.0"
 androidx-uiTest = "1.10.0"
@@ -40,6 +40,7 @@ jvmToolchain = "21"
 # SDK versions
 minSdk = "29"
 compileSdk = "37"
+compileSdkMinor = "2"
 targetSdk = "37"
 uiTooling = "1.10.0"
 
@@ -111,6 +112,8 @@ turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }
 kotlin-test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "kotlin" }
 androidx-runner = { group = "androidx.test", name = "runner", version.ref = "runner" }
+errorprone-annotations = { module = "com.google.errorprone:error_prone_annotations", version = "2.30.0" }
+androidx-concurrent-futures = { module = "androidx.concurrent:concurrent-futures", version = "1.2.0" }
 androidx-core = { group = "androidx.test", name = "core", version.ref = "core" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junit" }
 androidx-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling", version.ref = "uiTooling" }

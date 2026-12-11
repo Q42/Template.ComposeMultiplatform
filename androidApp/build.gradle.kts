@@ -10,7 +10,9 @@ plugins {
 
 android {
     namespace = "nl.q42.template.androidapp"
-    compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) { minorApiLevel = libs.versions.compileSdkMinor.get().toInt() }
+    }
 
     defaultConfig {
         applicationId = "nl.q42.template.androidapp"
@@ -71,6 +73,12 @@ dependencies {
     // Testing
     androidTestImplementation(libs.androidx.uitest.junit4)
     debugImplementation(libs.androidx.uitest.testManifest)
+
+    // AGP pins test dependencies to the app's runtime versions; ui-test (via Compose 1.13) needs newer ones than Firebase brings in
+    constraints {
+        implementation(libs.errorprone.annotations)
+        implementation(libs.androidx.concurrent.futures)
+    }
 }
 
 
