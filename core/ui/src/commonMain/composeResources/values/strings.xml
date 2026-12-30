@@ -7,6 +7,7 @@
 <resources>
     <string name="action_back">Back</string>
     <string name="action_close">Close</string>
+    <string name="action_retry">Retry</string>
     <string name="generic_ok">OK</string>
     <string name="error_generic">Something went wrong</string>
     <string name="loading">Loading</string>
