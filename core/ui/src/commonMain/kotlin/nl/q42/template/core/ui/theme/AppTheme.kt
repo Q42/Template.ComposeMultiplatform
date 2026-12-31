@@ -18,6 +18,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import nl.q42.template.core.ui.compose.composables.widgets.AppSurface
+import nl.q42.template.core.ui.compose.indicator.platformIndication
+import nl.q42.template.core.ui.compose.indicator.platformRippleConfiguration
 
 private val LocalAppTypography = staticCompositionLocalOf { AppTypography() }
 private val LocalAppColorScheme = staticCompositionLocalOf<AppColorScheme> {
@@ -37,6 +39,8 @@ fun AppTheme(
     content: @Composable () -> Unit
 ) {
     val isDarkState = remember(darkTheme) { mutableStateOf(darkTheme) }
+    val appColorScheme = if (darkTheme) AppColorSchemeDark else AppColorSchemeLight
+    val rippleColor = colors.surfaceSelected
 
     SystemAppearance(!darkTheme)
 
@@ -46,12 +50,15 @@ fun AppTheme(
     ) {
         CompositionLocalProvider(
             LocalAppTypography provides typography,
-            LocalAppColorScheme provides if (darkTheme) AppColorSchemeDark else AppColorSchemeLight,
+            LocalAppColorScheme provides appColorScheme,
             LocalAppShapes provides shapes,
             /** configures the ripple for material components */
-            LocalRippleConfiguration provides AppRippleConfiguration,
-            /** needed for non-material components to have a material ripple. eg [Modifier.clickable] */
-            LocalIndication provides AppRipple,
+            LocalRippleConfiguration provides platformRippleConfiguration(rippleColor),
+            /** press feedback for non-material components, eg [Modifier.clickable] */
+            LocalIndication provides platformIndication(
+                rippleColor = rippleColor,
+                highlightColor = appColorScheme.highlightColor,
+            ),
             /** merges the platform style with our type, @see [ProvideTextStyle] for more context */
             LocalTextStyle provides LocalTextStyle.current.merge(typography.body),
             LocalContentColor provides colors.textPrimary,

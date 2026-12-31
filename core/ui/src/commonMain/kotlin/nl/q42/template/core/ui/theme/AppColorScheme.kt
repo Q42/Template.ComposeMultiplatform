@@ -12,6 +12,7 @@ interface AppColorScheme {
     val surfaceSecondary: Color
     val error: Color
     val errorContent: Color
+    /** Drawn over a clickable while it is pressed on iOS, with this alpha. */
     val highlightColor: Color
     /** Dims the screen underneath during an iOS push/pop transition. */
     val navigationTransitionDim: Color

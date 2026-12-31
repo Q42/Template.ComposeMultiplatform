@@ -1,7 +1,6 @@
 package nl.q42.template.core.ui.compose.composables.window
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarData
 import androidx.compose.material3.SnackbarDuration
@@ -9,10 +8,10 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarVisuals
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import nl.q42.template.core.ui.compose.composables.widgets.AppTextButton
 import nl.q42.template.core.ui.compose.get
 import nl.q42.template.core.ui.presentation.SnackBarSpec
 import nl.q42.template.core.ui.theme.AppTheme
@@ -35,22 +34,18 @@ private fun SnackBar(
     val isError = (data.visuals as? AppSnackBarVisuals)?.isError ?: false
     val appColors = AppTheme.colors
     val contentColor = if (isError) appColors.errorContent else appColors.textSecondary
-    val buttonColors = ButtonDefaults.textButtonColors(contentColor = contentColor)
 
     Snackbar(
         modifier = Modifier.padding(Dimens.screenPaddingHorizontal),
         contentColor = contentColor,
         containerColor = if (isError) appColors.error else appColors.surfaceSecondary,
         action = {
-            TextButton(
-                onClick = { if (isError) data.dismiss() else data.performAction() },
-                colors = buttonColors
-            ) {
-                Text(
-                    text = data.visuals.actionLabel ?: "",
-                    style = AppTheme.typography.body,
-                )
-            }
+            AppTextButton(
+                text = data.visuals.actionLabel ?: "",
+                contentColor = contentColor,
+                textStyle = AppTheme.typography.body,
+                onClick = { if (isError) data.dismiss() else data.performAction() }
+            )
         }
     ) {
         Text(

@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -25,6 +24,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import nl.q42.template.core.ui.compose.composables.widgets.AppIconButton
 import nl.q42.template.core.ui.resources.Res
 import nl.q42.template.core.ui.resources.action_back
 import nl.q42.template.core.ui.resources.arrow_back_24
@@ -83,7 +83,7 @@ fun TopAppBar(
             ) { actions() }
         },
         navigationIcon = {
-            if (onNavIconClicked != null) IconButton(
+            if (onNavIconClicked != null) AppIconButton(
                 onClick = onNavIconClicked,
             ) {
                 Icon(
@@ -130,7 +130,7 @@ private fun TopAppBarPreview() {
             "Test",
             onNavIconClicked = {},
             actions = {
-                IconButton(onClick = {}) {
+                AppIconButton(onClick = {}) {
                     Icon(painter = painterResource(Res.drawable.ic_share), null)
                 }
             },
@@ -149,10 +149,10 @@ private fun TopAppBarLongTitlePreview() {
             title = "Test with a long title, what does material design do now?",
             onNavIconClicked = {},
             actions = {
-                IconButton(onClick = {/* Do Something*/ }) {
+                AppIconButton(onClick = {/* Do Something*/ }) {
                     Icon(painter = painterResource(Res.drawable.ic_share), null)
                 }
-                IconButton(onClick = {/* Do Something*/ }) {
+                AppIconButton(onClick = {/* Do Something*/ }) {
                     Icon(painter = painterResource(Res.drawable.ic_share), null)
                 }
             },

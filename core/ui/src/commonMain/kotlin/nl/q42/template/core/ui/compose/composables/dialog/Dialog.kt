@@ -2,10 +2,10 @@ package nl.q42.template.core.ui.compose.composables.dialog
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import nl.q42.template.core.ui.compose.composables.widgets.AppTextButton
 import nl.q42.template.core.ui.compose.get
 import nl.q42.template.core.ui.presentation.ViewStateString
 import nl.q42.template.core.ui.presentation.dialog.DialogData
@@ -46,27 +46,21 @@ fun Dialog(
             )
         },
         confirmButton = {
-            TextButton(
-                onClick = {
-                    onConfirmed(data.tag)
-                }
-            ) {
-                Text(
-                    text = data
-                        .confirmButtonTitle?.get()
-                        ?: stringResource(Res.string.generic_ok),
-                    color = contentColor
-                )
-            }
+            AppTextButton(
+                text = data
+                    .confirmButtonTitle?.get()
+                    ?: stringResource(Res.string.generic_ok),
+                contentColor = contentColor,
+                onClick = { onConfirmed(data.tag) }
+            )
         },
         dismissButton = data.dismissButtonTitle?.let { dismissButton ->
             {
-                TextButton(onClick = { onDismissed(data.tag) }) {
-                    Text(
-                        text = dismissButton.get(),
-                        color = contentColor
-                    )
-                }
+                AppTextButton(
+                    text = dismissButton.get(),
+                    contentColor = contentColor,
+                    onClick = { onDismissed(data.tag) }
+                )
             }
         }
     )
