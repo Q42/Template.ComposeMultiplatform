@@ -1,6 +1,5 @@
 package nl.q42.template.core.ui.compose.composables.widgets
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -14,17 +13,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
+import nl.q42.template.core.ui.compose.indicator.buttonClickable
 import nl.q42.template.core.ui.theme.AppTheme
 import nl.q42.template.core.ui.theme.Dimens
 import nl.q42.template.core.ui.theme.PreviewAppTheme
 
 /**
- * Built from [Surface] and [clickable] instead of Material's `Button`, which ignores the platform's press feedback:
- * see [platformIndication][nl.q42.template.core.ui.compose.indicator.platformIndication].
+ * Built from [Surface] and [buttonClickable] instead of Material's `Button`, which ignores the platform's press
+ * feedback: see [platformIndication][nl.q42.template.core.ui.compose.indicator.platformIndication].
  */
 @Composable
 fun AppButton(
@@ -46,16 +46,17 @@ fun AppButton(
     Surface(
         modifier = modifier,
         shape = shape,
-        color = if (enabled) colors.containerColor else colors.disabledContainerColor,
+        // buttonClickable draws the background, which fades while pressed on iOS
+        color = Color.Transparent,
         contentColor = contentColor,
     ) {
         ProvideTextStyle(textStyle) {
             Row(
                 modifier = Modifier
-                    .clickable(
+                    .buttonClickable(
+                        containerColor = if (enabled) colors.containerColor else colors.disabledContainerColor,
                         enabled = enabled,
                         onClick = onClick,
-                        role = Role.Button
                     )
                     .defaultMinSize(
                         minWidth = ButtonDefaults.MinWidth,

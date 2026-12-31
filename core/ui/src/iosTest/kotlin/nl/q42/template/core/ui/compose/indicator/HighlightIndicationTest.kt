@@ -27,9 +27,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import nl.q42.template.core.ui.compose.composables.widgets.AppButton
-import nl.q42.template.core.ui.compose.composables.widgets.AppIconButton
-import nl.q42.template.core.ui.compose.composables.widgets.AppTextButton
 import nl.q42.template.core.ui.theme.AppColorSchemeDark
 import nl.q42.template.core.ui.theme.AppColorSchemeLight
 import nl.q42.template.core.ui.theme.AppTheme
@@ -52,21 +49,6 @@ class HighlightIndicationTest {
         assertPressFeedback(atRest = Color.Black, darkTheme = true) { ClickableBox(Color.Black) }
 
     @Test
-    fun appButtonShowsTheOverlayWhilePressed() = assertPressFeedback(atRest = AppColorSchemeLight.accent) {
-        AppButton("Button", modifier = Modifier.testTag(TAG), onClick = {})
-    }
-
-    @Test
-    fun appTextButtonShowsTheOverlayWhilePressed() = assertPressFeedback(atRest = Color.White) {
-        Box(Modifier.background(Color.White)) { AppTextButton("Button", Modifier.testTag(TAG), onClick = {}) }
-    }
-
-    @Test
-    fun appIconButtonShowsTheOverlayWhilePressed() = assertPressFeedback(atRest = Color.White) {
-        Box(Modifier.background(Color.White)) { AppIconButton(onClick = {}, Modifier.testTag(TAG)) {} }
-    }
-
-    @Test
     fun materialButtonDoesNotRipple() = runComposeUiTest {
         show { Button(onClick = {}, Modifier.testTag(TAG)) {} }
         val atRest = color()
@@ -76,14 +58,14 @@ class HighlightIndicationTest {
     }
 
     @Test
-    fun slidingOffRemovesTheOverlayAtOnce() = runComposeUiTest {
+    fun slidingOffRemovesTheOverlay() = runComposeUiTest {
         show { ClickableBox() }
         onNodeWithTag(TAG).performTouchInput { down(center) }
         advanceTwoFrames()
         assertColor(AppColorSchemeLight.highlightColor.compositeOver(Color.White))
 
         onNodeWithTag(TAG).performTouchInput { moveTo(Offset(width * 3f, centerY)) }
-        advanceTwoFrames()
+        mainClock.advanceTimeBy(400)
         assertColor(Color.White)
     }
 
@@ -131,12 +113,16 @@ class HighlightIndicationTest {
     }
 
     @Test
-    fun cancelRemovesTheOverlayAtOnce() = strengthTest { interactions ->
+    fun cancelFadesOutFasterThanARelease() = strengthTest { interactions ->
         val press = PressInteraction.Press(Offset.Zero)
         interactions.tryEmit(press)
         advanceTwoFrames()
         interactions.tryEmit(PressInteraction.Cancel(press))
-        advanceTwoFrames()
+        mainClock.advanceTimeBy(100)
+        val duringFade = strength()
+        assertTrue(duringFade in 0.1f..0.99f, "was $duringFade")
+
+        mainClock.advanceTimeBy(250)
         assertStrength(0f)
     }
 
@@ -229,7 +215,8 @@ class HighlightIndicationTest {
 
     private fun ComposeUiTest.strength() = 1f - color().red
 
-    private fun ComposeUiTest.assertStrength(expected: Float) = assertEquals(expected, strength(), absoluteTolerance = 0.01f)
+    private fun ComposeUiTest.assertStrength(expected: Float) =
+        assertEquals(expected, strength(), absoluteTolerance = 0.01f)
 
     private fun ComposeUiTest.assertColor(expected: Color) {
         val actual = color()
