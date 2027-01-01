@@ -1,7 +1,7 @@
 package nl.q42.template.core.ui.compose.composables.widgets
 
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -17,7 +17,7 @@ fun AppTextButton(
     text: String,
     modifier: Modifier = Modifier,
     contentColor: Color = AppTheme.colors.textPrimary,
-    textStyle: TextStyle = LocalTextStyle.current,
+    textStyle: TextStyle = MaterialTheme.typography.labelLarge,
     onClick: () -> Unit,
 ) {
     AppButton(
