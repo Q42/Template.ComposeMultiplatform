@@ -160,6 +160,26 @@ class ButtonClickableTest {
         up(1)
     }
 
+    /** Measured on UIButton and SwiftUI's Button: once the first finger has left the button, no other finger clicks. */
+    @Test
+    fun secondFingerDoesNotClickForAFirstThatLeft() = assertClicks(0) {
+        down(0, center)
+        down(1, center)
+        moveTo(0, below(80))
+        up(0)
+        up(1)
+    }
+
+    @Test
+    fun secondFingerThatComesLaterDoesNotClickEither() = assertClicks(0) {
+        down(0, center)
+        moveTo(0, below(80))
+        down(1, center)
+        up(0)
+        moveBy(1, Offset(2f, 0f))
+        up(1)
+    }
+
     @Test
     fun disabledButtonDoesNotClick() = assertClicks(0, enabled = false) {
         down(center)

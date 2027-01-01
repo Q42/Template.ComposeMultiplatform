@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.isOutOfBounds
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
@@ -79,24 +80,29 @@ private suspend fun AwaitPointerEventScope.followPressOutside(
     scope: CoroutineScope,
     onClick: () -> Unit,
 ) {
+    val finger = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Final).id
     var event = awaitLeavingButton() ?: return
     // Launched, like the clickable's own interactions: its Cancel for leaving the button comes first
     fun emit(interaction: PressInteraction) = scope.launch { interactionSource.emit(interaction) }
     var press: PressInteraction.Press? = null
     try {
         while (!event.isTakenOver()) {
-            val isHeld = isWithin(event, Size(PRESS_MARGIN.toPx(), PRESS_MARGIN.toPx()))
-            if (isHeld && press == null) {
-                press = PressInteraction.Press(event.changes.first().position).also(::emit)
+            // Only the finger that came first counts, as on a native button: another one that is still on the button
+            // doesn't bring the press back
+            val change = event.changes.firstOrNull { it.id == finger }
+            val margin = Size(PRESS_MARGIN.toPx(), PRESS_MARGIN.toPx())
+            val isHeld = change != null && !change.isOutOfBounds(size, margin)
+            if (change != null && isHeld && press == null) {
+                press = PressInteraction.Press(change.position).also(::emit)
             } else if (!isHeld) {
                 press?.let { emit(PressInteraction.Cancel(it)) }
                 press = null
             }
-            if (event.isLifted()) {
+            if (change?.pressed != true) {
                 press?.let {
                     emit(PressInteraction.Release(it))
                     press = null
-                    event.changes.forEach { change -> change.consume() }
+                    event.changes.forEach(PointerInputChange::consume)
                     onClick()
                 }
                 return
@@ -111,16 +117,12 @@ private suspend fun AwaitPointerEventScope.followPressOutside(
 
 /** The first event outside the clickable's own bounds; null when the touch ends before that, as a click or a scroll. */
 private suspend fun AwaitPointerEventScope.awaitLeavingButton(): PointerEvent? {
-    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Final)
     while (true) {
         val event = awaitPointerEvent(PointerEventPass.Final)
         if (event.isLifted() || event.isTakenOver()) return null
-        if (!isWithin(event, extendedTouchPadding)) return event
+        if (event.changes.any { it.isOutOfBounds(size, extendedTouchPadding) }) return event
     }
 }
-
-private fun AwaitPointerEventScope.isWithin(event: PointerEvent, margin: Size) =
-    event.changes.none { it.isOutOfBounds(size, margin) }
 
 private fun PointerEvent.isLifted() = changes.none { it.pressed }
 
