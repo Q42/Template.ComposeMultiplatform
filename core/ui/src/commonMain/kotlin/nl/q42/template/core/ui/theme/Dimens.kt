@@ -27,6 +27,9 @@ object Dimens {
     val buttonHeight = 40.dp
     val buttonPadding = PaddingValues(horizontal = spacingLarge, vertical = spacingSmall)
 
+    /** Visible size of an icon button; its touch target is larger */
+    val iconButtonSize = 40.dp
+
     // Loading indicator, see AppLoadingIndicatorSize. Android: Material's 40dp default with a smaller and larger option
     val loadingIndicatorSizeSmallAndroid = 24.dp
     val loadingIndicatorSizeMediumAndroid = 40.dp
